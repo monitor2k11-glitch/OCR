@@ -1,0 +1,23 @@
+Download the below files to model folder of code
+https://huggingface.co/karmueo/PaddleOcr/blob/main/det.onnx
+https://huggingface.co/karmueo/PaddleOcr/blob/main/rec.onnx
+https://github.com/monitor2k11-glitch/OCR/blob/main/dict.txt
+
+Some commands I used in sequence
+
+
+PS C:\Users\Phoenix> 
+PS C:\Users\Phoenix> py
+PS C:\PythonSys\ocr_tool> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+PS C:\PythonSys\ocr_tool> py -3 -m venv .venv
+(.venv) PS C:\PythonSys\ocr_tool> .\.venv\Scripts\Activate.ps1
+(.venv) PS C:\PythonSys\ocr_tool> python -m pip install --upgrade pip
+(.venv) PS C:\PythonSys\ocr_tool> pip install
+(.venv) PS C:\PythonSys\ocr_tool> python -m pip install "onnxocr-ppocrv5[onnx]"
+(.venv) PS C:\PythonSys\ocr_tool> ocr_tool --help
+(.venv) PS C:\PythonSys\ocr_tool> ocr_tool doctor
+(.venv) PS C:\PythonSys\ocr_tool> ocr_tool models manifest --name ppocr-v3-mobile --version 1.0.0 --language ch
+(.venv) PS C:\PythonSys\ocr_tool> ocr_tool models validate
+(.venv) PS C:\PythonSys\ocr_tool> ocr_tool doctor
+(.venv) PS C:\PythonSys\ocr_tool> ocr_tool serve --open
+ocr_tool GUI running at http://127.0.0.1:8765/  (2 worker(s); Ctrl+C to stop)
